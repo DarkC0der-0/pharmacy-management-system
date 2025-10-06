@@ -1,0 +1,2 @@
+NEXTAUTH_SECRET=a_very_long_secret_value_for_jwt_encryption
+NEXTAUTH_URL=http://localhost:3001

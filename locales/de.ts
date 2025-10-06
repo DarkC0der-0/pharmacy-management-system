@@ -1,0 +1,175 @@
+const translations = {
+  // Common
+  "common.loading": "Wird geladen...",
+  "common.error": "Fehler",
+  "common.success": "Erfolg",
+  "common.save": "Speichern",
+  "common.cancel": "Abbrechen",
+  "common.delete": "Löschen",
+  "common.edit": "Bearbeiten",
+  "common.add": "Hinzufügen",
+  "common.search": "Suchen",
+  "common.filter": "Filter",
+  "common.noResults": "Keine Ergebnisse gefunden",
+  "common.back": "Zurück",
+  "common.next": "Weiter",
+  "common.submit": "Absenden",
+  "common.confirm": "Bestätigen",
+  "common.yes": "Ja",
+  "common.no": "Nein",
+  
+  // Auth
+  "auth.login": "Anmelden",
+  "auth.logout": "Abmelden",
+  "auth.email": "E-Mail",
+  "auth.password": "Passwort",
+  "auth.forgotPassword": "Passwort vergessen?",
+  "auth.invalidCredentials": "Ungültige Anmeldedaten",
+  "auth.role": "Rolle",
+  
+  // Navigation
+  "nav.dashboard": "Dashboard",
+  "nav.inventory": "Inventar",
+  "nav.prescriptions": "Rezepte",
+  "nav.customers": "Kunden",
+  "nav.pos": "Kassensystem",
+  "nav.reports": "Berichte",
+  "nav.settings": "Einstellungen",
+  "nav.profile": "Profil",
+  "nav.help": "Hilfe",
+  "nav.feedback": "Feedback",
+  
+  // Dashboard
+  "dashboard.title": "Dashboard",
+  "dashboard.welcome": "Willkommen, {{name}}",
+  "dashboard.totalSales": "Gesamtumsatz",
+  "dashboard.totalPrescriptions": "Gesamtrezepte",
+  "dashboard.lowStock": "Artikel mit niedrigem Bestand",
+  "dashboard.recentActivity": "Letzte Aktivitäten",
+  "dashboard.quickActions": "Schnellaktionen",
+  "dashboard.salesOverview": "Umsatzübersicht",
+  "dashboard.topProducts": "Top-Produkte",
+  
+  // Inventory
+  "inventory.title": "Inventarverwaltung",
+  "inventory.products": "Produkte",
+  "inventory.categories": "Kategorien",
+  "inventory.suppliers": "Lieferanten",
+  "inventory.addProduct": "Produkt hinzufügen",
+  "inventory.editProduct": "Produkt bearbeiten",
+  "inventory.productName": "Produktname",
+  "inventory.sku": "Artikelnummer",
+  "inventory.price": "Preis",
+  "inventory.cost": "Kosten",
+  "inventory.quantity": "Menge",
+  "inventory.category": "Kategorie",
+  "inventory.supplier": "Lieferant",
+  "inventory.expiryDate": "Verfallsdatum",
+  "inventory.batchNumber": "Chargennummer",
+  "inventory.lowStockAlert": "Warnung bei niedrigem Bestand",
+  "inventory.outOfStock": "Nicht auf Lager",
+  
+  // Prescriptions
+  "prescriptions.title": "Rezepte",
+  "prescriptions.new": "Neues Rezept",
+  "prescriptions.view": "Rezept anzeigen",
+  "prescriptions.edit": "Rezept bearbeiten",
+  "prescriptions.patient": "Patient",
+  "prescriptions.doctor": "Arzt",
+  "prescriptions.medication": "Medikament",
+  "prescriptions.dosage": "Dosierung",
+  "prescriptions.instructions": "Anweisungen",
+  "prescriptions.date": "Datum",
+  "prescriptions.status": "Status",
+  "prescriptions.refills": "Nachfüllungen",
+  
+  // Customers
+  "customers.title": "Kunden",
+  "customers.add": "Kunde hinzufügen",
+  "customers.edit": "Kunde bearbeiten",
+  "customers.name": "Name",
+  "customers.email": "E-Mail",
+  "customers.phone": "Telefon",
+  "customers.address": "Adresse",
+  "customers.history": "Kaufverlauf",
+  "customers.prescriptions": "Rezepte",
+  
+  // POS
+  "pos.title": "Kassensystem",
+  "pos.checkout": "Zur Kasse",
+  "pos.cart": "Warenkorb",
+  "pos.addItem": "Artikel hinzufügen",
+  "pos.removeItem": "Artikel entfernen",
+  "pos.subtotal": "Zwischensumme",
+  "pos.tax": "Steuer",
+  "pos.total": "Gesamtsumme",
+  "pos.payment": "Zahlung",
+  "pos.cash": "Bargeld",
+  "pos.card": "Karte",
+  "pos.change": "Wechselgeld",
+  "pos.receipt": "Quittung",
+  "pos.completeTransaction": "Transaktion abschließen",
+  "pos.cancelTransaction": "Transaktion abbrechen",
+  
+  // Reports
+  "reports.title": "Berichte",
+  "reports.sales": "Umsatzberichte",
+  "reports.inventory": "Inventarberichte",
+  "reports.prescriptions": "Rezeptberichte",
+  "reports.customers": "Kundenberichte",
+  "reports.dateRange": "Datumsbereich",
+  "reports.generate": "Bericht erstellen",
+  "reports.export": "Exportieren",
+  "reports.print": "Drucken",
+  
+  // Settings
+  "settings.title": "Einstellungen",
+  "settings.profile": "Profileinstellungen",
+  "settings.notifications": "Benachrichtigungseinstellungen",
+  "settings.appearance": "Darstellungseinstellungen",
+  "settings.security": "Sicherheitseinstellungen",
+  "settings.language": "Sprache",
+  "settings.theme": "Theme",
+  "settings.backup": "Sicherung & Wiederherstellung",
+  
+  // Profile
+  "profile.title": "Mein Profil",
+  "profile.personalInfo": "Persönliche Informationen",
+  "profile.activityHistory": "Aktivitätsverlauf",
+  "profile.security": "Sicherheit",
+  "profile.changePassword": "Passwort ändern",
+  
+  // Help
+  "help.title": "Hilfecenter",
+  "help.search": "Hilfe suchen...",
+  "help.contactSupport": "Support kontaktieren",
+  "help.faq": "Häufig gestellte Fragen",
+  
+  // Feedback
+  "feedback.title": "Feedback senden",
+  "feedback.type": "Feedback-Typ",
+  "feedback.bugReport": "Fehlerbericht",
+  "feedback.featureRequest": "Funktionsanfrage",
+  "feedback.improvement": "Verbesserungsvorschlag",
+  "feedback.general": "Allgemeines Feedback",
+  "feedback.description": "Beschreibung",
+  "feedback.email": "E-Mail",
+  "feedback.screenshot": "Screenshot",
+  "feedback.submit": "Feedback absenden",
+  
+  // Errors
+  "error.general": "Etwas ist schiefgelaufen",
+  "error.notFound": "Seite nicht gefunden",
+  "error.unauthorized": "Unbefugter Zugriff",
+  "error.serverError": "Serverfehler",
+  "error.networkError": "Netzwerkfehler",
+  "error.tryAgain": "Bitte versuchen Sie es erneut",
+
+  // Dashboard widgets
+  "dashboard.widget.unknown": "Unbekanntes Widget",
+  "dashboard.widget.not_implemented": "Widget nicht implementiert",
+  "dashboard.unknown_widget": "Unbekannter Widget-Typ",
+  "dashboard.loading": "Dashboard wird geladen..."
+}
+
+export default translations;

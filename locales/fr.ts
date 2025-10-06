@@ -1,0 +1,175 @@
+const translations = {
+  // Common
+  "common.loading": "Chargement...",
+  "common.error": "Erreur",
+  "common.success": "Succès",
+  "common.save": "Enregistrer",
+  "common.cancel": "Annuler",
+  "common.delete": "Supprimer",
+  "common.edit": "Modifier",
+  "common.add": "Ajouter",
+  "common.search": "Rechercher",
+  "common.filter": "Filtrer",
+  "common.noResults": "Aucun résultat trouvé",
+  "common.back": "Retour",
+  "common.next": "Suivant",
+  "common.submit": "Soumettre",
+  "common.confirm": "Confirmer",
+  "common.yes": "Oui",
+  "common.no": "Non",
+  
+  // Auth
+  "auth.login": "Connexion",
+  "auth.logout": "Déconnexion",
+  "auth.email": "Email",
+  "auth.password": "Mot de passe",
+  "auth.forgotPassword": "Mot de passe oublié?",
+  "auth.invalidCredentials": "Identifiants invalides",
+  "auth.role": "Rôle",
+  
+  // Navigation
+  "nav.dashboard": "Tableau de bord",
+  "nav.inventory": "Inventaire",
+  "nav.prescriptions": "Ordonnances",
+  "nav.customers": "Clients",
+  "nav.pos": "Point de vente",
+  "nav.reports": "Rapports",
+  "nav.settings": "Paramètres",
+  "nav.profile": "Profil",
+  "nav.help": "Aide",
+  "nav.feedback": "Commentaires",
+  
+  // Dashboard
+  "dashboard.title": "Tableau de bord",
+  "dashboard.welcome": "Bienvenue, {{name}}",
+  "dashboard.totalSales": "Ventes totales",
+  "dashboard.totalPrescriptions": "Ordonnances totales",
+  "dashboard.lowStock": "Articles en stock bas",
+  "dashboard.recentActivity": "Activité récente",
+  "dashboard.quickActions": "Actions rapides",
+  "dashboard.salesOverview": "Aperçu des ventes",
+  "dashboard.topProducts": "Meilleurs produits",
+  
+  // Inventory
+  "inventory.title": "Gestion des stocks",
+  "inventory.products": "Produits",
+  "inventory.categories": "Catégories",
+  "inventory.suppliers": "Fournisseurs",
+  "inventory.addProduct": "Ajouter un produit",
+  "inventory.editProduct": "Modifier le produit",
+  "inventory.productName": "Nom du produit",
+  "inventory.sku": "UGS",
+  "inventory.price": "Prix",
+  "inventory.cost": "Coût",
+  "inventory.quantity": "Quantité",
+  "inventory.category": "Catégorie",
+  "inventory.supplier": "Fournisseur",
+  "inventory.expiryDate": "Date d'expiration",
+  "inventory.batchNumber": "Numéro de lot",
+  "inventory.lowStockAlert": "Alerte de stock bas",
+  "inventory.outOfStock": "Rupture de stock",
+  
+  // Prescriptions
+  "prescriptions.title": "Ordonnances",
+  "prescriptions.new": "Nouvelle ordonnance",
+  "prescriptions.view": "Voir l'ordonnance",
+  "prescriptions.edit": "Modifier l'ordonnance",
+  "prescriptions.patient": "Patient",
+  "prescriptions.doctor": "Médecin",
+  "prescriptions.medication": "Médicament",
+  "prescriptions.dosage": "Posologie",
+  "prescriptions.instructions": "Instructions",
+  "prescriptions.date": "Date",
+  "prescriptions.status": "Statut",
+  "prescriptions.refills": "Renouvellements",
+  
+  // Customers
+  "customers.title": "Clients",
+  "customers.add": "Ajouter un client",
+  "customers.edit": "Modifier le client",
+  "customers.name": "Nom",
+  "customers.email": "Email",
+  "customers.phone": "Téléphone",
+  "customers.address": "Adresse",
+  "customers.history": "Historique d'achat",
+  "customers.prescriptions": "Ordonnances",
+  
+  // POS
+  "pos.title": "Point de vente",
+  "pos.checkout": "Paiement",
+  "pos.cart": "Panier",
+  "pos.addItem": "Ajouter un article",
+  "pos.removeItem": "Supprimer l'article",
+  "pos.subtotal": "Sous-total",
+  "pos.tax": "Taxe",
+  "pos.total": "Total",
+  "pos.payment": "Paiement",
+  "pos.cash": "Espèces",
+  "pos.card": "Carte",
+  "pos.change": "Monnaie",
+  "pos.receipt": "Reçu",
+  "pos.completeTransaction": "Terminer la transaction",
+  "pos.cancelTransaction": "Annuler la transaction",
+  
+  // Reports
+  "reports.title": "Rapports",
+  "reports.sales": "Rapports de ventes",
+  "reports.inventory": "Rapports d'inventaire",
+  "reports.prescriptions": "Rapports d'ordonnances",
+  "reports.customers": "Rapports clients",
+  "reports.dateRange": "Période",
+  "reports.generate": "Générer un rapport",
+  "reports.export": "Exporter",
+  "reports.print": "Imprimer",
+  
+  // Settings
+  "settings.title": "Paramètres",
+  "settings.profile": "Paramètres du profil",
+  "settings.notifications": "Paramètres de notification",
+  "settings.appearance": "Paramètres d'apparence",
+  "settings.security": "Paramètres de sécurité",
+  "settings.language": "Langue",
+  "settings.theme": "Thème",
+  "settings.backup": "Sauvegarde et restauration",
+  
+  // Profile
+  "profile.title": "Mon profil",
+  "profile.personalInfo": "Informations personnelles",
+  "profile.activityHistory": "Historique d'activité",
+  "profile.security": "Sécurité",
+  "profile.changePassword": "Changer le mot de passe",
+  
+  // Help
+  "help.title": "Centre d'aide",
+  "help.search": "Rechercher de l'aide...",
+  "help.contactSupport": "Contacter le support",
+  "help.faq": "Questions fréquemment posées",
+  
+  // Feedback
+  "feedback.title": "Envoyer des commentaires",
+  "feedback.type": "Type de commentaire",
+  "feedback.bugReport": "Rapport de bug",
+  "feedback.featureRequest": "Demande de fonctionnalité",
+  "feedback.improvement": "Suggestion d'amélioration",
+  "feedback.general": "Commentaire général",
+  "feedback.description": "Description",
+  "feedback.email": "Email",
+  "feedback.screenshot": "Capture d'écran",
+  "feedback.submit": "Soumettre les commentaires",
+  
+  // Errors
+  "error.general": "Une erreur s'est produite",
+  "error.notFound": "Page non trouvée",
+  "error.unauthorized": "Accès non autorisé",
+  "error.serverError": "Erreur du serveur",
+  "error.networkError": "Erreur réseau",
+  "error.tryAgain": "Veuillez réessayer",
+
+  // Dashboard widgets
+  "dashboard.widget.unknown": "Widget inconnu",
+  "dashboard.widget.not_implemented": "Widget non implémenté",
+  "dashboard.unknown_widget": "Type de widget inconnu",
+  "dashboard.loading": "Chargement du tableau de bord..."
+}
+
+export default translations;

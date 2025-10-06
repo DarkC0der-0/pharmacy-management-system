@@ -1,0 +1,175 @@
+const translations = {
+  // Common
+  "common.loading": "جاري التحميل...",
+  "common.error": "خطأ",
+  "common.success": "نجاح",
+  "common.save": "حفظ",
+  "common.cancel": "إلغاء",
+  "common.delete": "حذف",
+  "common.edit": "تعديل",
+  "common.add": "إضافة",
+  "common.search": "بحث",
+  "common.filter": "تصفية",
+  "common.noResults": "لم يتم العثور على نتائج",
+  "common.back": "رجوع",
+  "common.next": "التالي",
+  "common.submit": "إرسال",
+  "common.confirm": "تأكيد",
+  "common.yes": "نعم",
+  "common.no": "لا",
+  
+  // Auth
+  "auth.login": "تسجيل الدخول",
+  "auth.logout": "تسجيل الخروج",
+  "auth.email": "البريد الإلكتروني",
+  "auth.password": "كلمة المرور",
+  "auth.forgotPassword": "نسيت كلمة المرور؟",
+  "auth.invalidCredentials": "بيانات اعتماد غير صالحة",
+  "auth.role": "الدور",
+  
+  // Navigation
+  "nav.dashboard": "لوحة التحكم",
+  "nav.inventory": "المخزون",
+  "nav.prescriptions": "الوصفات الطبية",
+  "nav.customers": "العملاء",
+  "nav.pos": "نقطة البيع",
+  "nav.reports": "التقارير",
+  "nav.settings": "الإعدادات",
+  "nav.profile": "الملف الشخصي",
+  "nav.help": "المساعدة",
+  "nav.feedback": "التعليقات",
+  
+  // Dashboard
+  "dashboard.title": "لوحة التحكم",
+  "dashboard.welcome": "مرحبًا، {{name}}",
+  "dashboard.totalSales": "إجمالي المبيعات",
+  "dashboard.totalPrescriptions": "إجمالي الوصفات الطبية",
+  "dashboard.lowStock": "العناصر منخفضة المخزون",
+  "dashboard.recentActivity": "النشاط الأخير",
+  "dashboard.quickActions": "إجراءات سريعة",
+  "dashboard.salesOverview": "نظرة عامة على المبيعات",
+  "dashboard.topProducts": "أفضل المنتجات",
+  
+  // Inventory
+  "inventory.title": "إدارة المخزون",
+  "inventory.products": "المنتجات",
+  "inventory.categories": "الفئات",
+  "inventory.suppliers": "الموردين",
+  "inventory.addProduct": "إضافة منتج",
+  "inventory.editProduct": "تعديل المنتج",
+  "inventory.productName": "اسم المنتج",
+  "inventory.sku": "رمز المنتج",
+  "inventory.price": "السعر",
+  "inventory.cost": "التكلفة",
+  "inventory.quantity": "الكمية",
+  "inventory.category": "الفئة",
+  "inventory.supplier": "المورد",
+  "inventory.expiryDate": "تاريخ انتهاء الصلاحية",
+  "inventory.batchNumber": "رقم الدفعة",
+  "inventory.lowStockAlert": "تنبيه انخفاض المخزون",
+  "inventory.outOfStock": "نفذ من المخزون",
+  
+  // Prescriptions
+  "prescriptions.title": "الوصفات الطبية",
+  "prescriptions.new": "وصفة طبية جديدة",
+  "prescriptions.view": "عرض الوصفة الطبية",
+  "prescriptions.edit": "تعديل الوصفة الطبية",
+  "prescriptions.patient": "المريض",
+  "prescriptions.doctor": "الطبيب",
+  "prescriptions.medication": "الدواء",
+  "prescriptions.dosage": "الجرعة",
+  "prescriptions.instructions": "التعليمات",
+  "prescriptions.date": "التاريخ",
+  "prescriptions.status": "الحالة",
+  "prescriptions.refills": "إعادة التعبئة",
+  
+  // Customers
+  "customers.title": "العملاء",
+  "customers.add": "إضافة عميل",
+  "customers.edit": "تعديل العميل",
+  "customers.name": "الاسم",
+  "customers.email": "البريد الإلكتروني",
+  "customers.phone": "الهاتف",
+  "customers.address": "العنوان",
+  "customers.history": "سجل المشتريات",
+  "customers.prescriptions": "الوصفات الطبية",
+  
+  // POS
+  "pos.title": "نقطة البيع",
+  "pos.checkout": "الدفع",
+  "pos.cart": "سلة التسوق",
+  "pos.addItem": "إضافة عنصر",
+  "pos.removeItem": "إزالة عنصر",
+  "pos.subtotal": "المجموع الفرعي",
+  "pos.tax": "الضريبة",
+  "pos.total": "الإجمالي",
+  "pos.payment": "الدفع",
+  "pos.cash": "نقدًا",
+  "pos.card": "بطاقة",
+  "pos.change": "الباقي",
+  "pos.receipt": "الإيصال",
+  "pos.completeTransaction": "إكمال المعاملة",
+  "pos.cancelTransaction": "إلغاء المعاملة",
+  
+  // Reports
+  "reports.title": "التقارير",
+  "reports.sales": "تقارير المبيعات",
+  "reports.inventory": "تقارير المخزون",
+  "reports.prescriptions": "تقارير الوصفات الطبية",
+  "reports.customers": "تقارير العملاء",
+  "reports.dateRange": "النطاق الزمني",
+  "reports.generate": "إنشاء تقرير",
+  "reports.export": "تصدير",
+  "reports.print": "طباعة",
+  
+  // Settings
+  "settings.title": "الإعدادات",
+  "settings.profile": "إعدادات الملف الشخصي",
+  "settings.notifications": "إعدادات الإشعارات",
+  "settings.appearance": "إعدادات المظهر",
+  "settings.security": "إعدادات الأمان",
+  "settings.language": "اللغة",
+  "settings.theme": "السمة",
+  "settings.backup": "النسخ الاحتياطي والاستعادة",
+  
+  // Profile
+  "profile.title": "ملفي الشخصي",
+  "profile.personalInfo": "المعلومات الشخصية",
+  "profile.activityHistory": "سجل النشاط",
+  "profile.security": "الأمان",
+  "profile.changePassword": "تغيير كلمة المرور",
+  
+  // Help
+  "help.title": "مركز المساعدة",
+  "help.search": "البحث عن مساعدة...",
+  "help.contactSupport": "الاتصال بالدعم",
+  "help.faq": "الأسئلة المتكررة",
+  
+  // Feedback
+  "feedback.title": "إرسال تعليقات",
+  "feedback.type": "نوع التعليق",
+  "feedback.bugReport": "تقرير خطأ",
+  "feedback.featureRequest": "طلب ميزة",
+  "feedback.improvement": "اقتراح تحسين",
+  "feedback.general": "تعليق عام",
+  "feedback.description": "الوصف",
+  "feedback.email": "البريد الإلكتروني",
+  "feedback.screenshot": "لقطة شاشة",
+  "feedback.submit": "إرسال التعليقات",
+  
+  // Errors
+  "error.general": "حدث خطأ ما",
+  "error.notFound": "الصفحة غير موجودة",
+  "error.unauthorized": "وصول غير مصرح به",
+  "error.serverError": "خطأ في الخادم",
+  "error.networkError": "خطأ في الشبكة",
+  "error.tryAgain": "يرجى المحاولة مرة أخرى",
+
+  // Dashboard widgets
+  "dashboard.widget.unknown": "أداة غير معروفة",
+  "dashboard.widget.not_implemented": "الأداة غير منفذة",
+  "dashboard.unknown_widget": "نوع أداة غير معروف",
+  "dashboard.loading": "جاري تحميل لوحة التحكم..."
+}
+
+export default translations;

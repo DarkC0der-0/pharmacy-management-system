@@ -1,0 +1,156 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database (Shared)
+  postgres:
+    image: postgres:15-alpine
+    container_name: pharmacy-postgres
+    environment:
+      POSTGRES_DB: pharmacy
+      POSTGRES_USER: pharmacy_user
+      POSTGRES_PASSWORD: pharmacy_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - pharmacy-network
+
+  # Redis (Shared for caching, Celery, Channels)
+  redis:
+    image: redis:7-alpine
+    container_name: pharmacy-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - pharmacy-network
+
+  # Next.js Frontend + API
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pharmacy-nextjs
+    environment:
+      - DATABASE_URL=postgresql://pharmacy_user:pharmacy_password@postgres:5432/pharmacy
+      - REDIS_URL=redis://redis:6379/0
+      - NEXT_PUBLIC_DJANGO_API_URL=http://django:8000
+      - NEXT_PUBLIC_DJANGO_WS_URL=ws://django:8000
+      - DJANGO_API_KEY=your-api-key
+      - DJANGO_WEBHOOK_SECRET=your-webhook-secret
+    ports:
+      - "3000:3000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - pharmacy-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+    command: npm run dev
+
+  # Django Backend (When created)
+  django:
+    build:
+      context: ./backend  # Path to Django project
+      dockerfile: Dockerfile
+    container_name: pharmacy-django
+    environment:
+      - DATABASE_URL=postgresql://pharmacy_user:pharmacy_password@postgres:5432/pharmacy
+      - REDIS_URL=redis://redis:6379/0
+      - NEXTJS_API_URL=http://nextjs:3000
+      - DJANGO_SECRET_KEY=your-django-secret-key
+      - JWT_SECRET_KEY=your-shared-jwt-secret
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - pharmacy-network
+    volumes:
+      - ./backend:/app
+    command: python manage.py runserver 0.0.0.0:8000
+
+  # Daphne (Django Channels ASGI server)
+  daphne:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pharmacy-daphne
+    environment:
+      - DATABASE_URL=postgresql://pharmacy_user:pharmacy_password@postgres:5432/pharmacy
+      - REDIS_URL=redis://redis:6379/0
+    ports:
+      - "8001:8001"
+    depends_on:
+      - postgres
+      - redis
+      - django
+    networks:
+      - pharmacy-network
+    command: daphne -b 0.0.0.0 -p 8001 config.asgi:application
+
+  # Celery Worker
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pharmacy-celery-worker
+    environment:
+      - DATABASE_URL=postgresql://pharmacy_user:pharmacy_password@postgres:5432/pharmacy
+      - CELERY_BROKER_URL=redis://redis:6379/1
+      - CELERY_RESULT_BACKEND=redis://redis:6379/2
+    depends_on:
+      - postgres
+      - redis
+      - django
+    networks:
+      - pharmacy-network
+    command: celery -A config worker --loglevel=info
+
+  # Celery Beat (Scheduler)
+  celery-beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pharmacy-celery-beat
+    environment:
+      - DATABASE_URL=postgresql://pharmacy_user:pharmacy_password@postgres:5432/pharmacy
+      - CELERY_BROKER_URL=redis://redis:6379/1
+    depends_on:
+      - postgres
+      - redis
+      - django
+    networks:
+      - pharmacy-network
+    command: celery -A config beat --loglevel=info
+
+  # Flower (Celery Monitoring)
+  flower:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: pharmacy-flower
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/1
+    ports:
+      - "5555:5555"
+    depends_on:
+      - redis
+      - celery-worker
+    networks:
+      - pharmacy-network
+    command: celery -A config flower --port=5555
+
+networks:
+  pharmacy-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
